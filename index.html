@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجرى | أولوية الأحياء قبل المطر</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">مجرى</div>
+  <p class="tagline">هاكاثون DECIDATA — جامعة الملك خالد</p>
+  <nav>
+    <button class="nav active" onclick="showScreen('priority', this)">أولوية الأحياء</button>
+    <button class="nav" onclick="showScreen('idea', this)">فكرة المشروع</button>
+    <button class="nav" onclick="showScreen('tools', this)">الأدوات</button>
+  </nav>
+</aside>
+
+<main>
+  <section id="priority" class="screen active">
+    <h1>أولوية الأحياء قبل المطر</h1>
+    <p class="sub">اختر كمية المطر المتوقعة وشوف ترتيب الأحياء وتوزيع الفرق</p>
+    <div class="card">
+      <label>كمية المطر المتوقعة (مم)</label>
+      <input id="rain" type="number" value="40" min="0" max="120">
+      <button class="main" onclick="calculate()">احسب الأولوية</button>
+      <div id="result"></div>
+    </div>
+  </section>
+
+  <section id="idea" class="screen">
+    <h1>فكرة المشروع</h1>
+    <div class="card">
+      <p style="line-height:2">
+        أبها مدينة جبلية على ارتفاع عالي، والماء ينزل بسرعة من المرتفعات
+        لمجاري الأودية والأحياء المنخفضة. مجرى يرتب الأحياء قبل الأمطار
+        الغزيرة حسب كمية المطر المتوقعة والقرب من الوادي والارتفاع وكثافة
+        السكان، ثم يقترح توزيع فرق التطوع والمضخات وأماكن الإيواء قبل ما
+        تبدأ المشكلة. المشروع أداة دعم قرار ولا يغني عن تعليمات الجهات الرسمية.
+      </p>
+    </div>
+  </section>
+
+  <section id="tools" class="screen">
+    <h1>الأدوات</h1>
+    <div class="card">
+      <ul style="line-height:2.1">
+        <li>SQL: تنظيم بيانات الأحياء والأمطار والاستعلام عنها</li>
+        <li>Python: تنظيف البيانات وحساب درجة الأولوية</li>
+        <li>Excel: التحقق من المؤشرات</li>
+        <li>Power BI: لوحة مؤشرات تفاعلية</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>مجرى — هاكاثون DECIDATA</footer>
+</main>
+
+<script src="js/nav.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
