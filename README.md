@@ -20,6 +20,18 @@ A small decision-support demo that ranks Asir neighborhoods by flood risk before
 
 المشروع أداة دعم قرار، ولا يغني عن تعليمات الجهات الرسمية وقت الحدث.
 بيانات الأحياء والأوزان اللي في النموذج تجريبية للعرض، وليست من أرصاد فعلية.
+## Tech / التقنيات
+
+HTML, CSS and plain JavaScript for this demo. The planned data tools are
+SQL, Python, Excel and Power BI.
+هذي النسخة HTML وCSS وجافاسكربت بسيطة، والأدوات المخطط لها للبيانات
+هي SQL وPython وExcel وPower BI.
+
+## Run it / كيف تجربها
+
+Open `index.html` in a browser, or use the live demo link above.
+افتح `index.html` في المتصفح، أو جرّب رابط العرض المباشر فوق.
+
 ## سبورة البروتوتايب
 
 ![سبورة بروتوتايب مجرى](prototype.jpg)

@@ -39,3 +39,9 @@ footer { color:#888; font-size:13px; text-align:center; margin-top:25px; }
 .stat:nth-child(3) { background:#fde8ef; }
 .stat:nth-child(4) { background:#fdeeda; }
 .logo { color:#e67e22; }
+
+.item p { margin:6px 0; color:#555; }
+.item p.score-note { color:#888; font-size:13px; }
+.bar-red { background:#e05252; }
+.bar-yellow { background:#f0b429; }
+.bar-green { background:#27ae60; }
