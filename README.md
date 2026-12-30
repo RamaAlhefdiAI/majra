@@ -1,4 +1,10 @@
-# مجرى | Majra
+# Majra
+
+A small decision-support demo that ranks Asir neighborhoods by flood risk before heavy rain, so volunteer teams and pumps can be sent to the places that need them first.
+
+# مجرى
+
+أداة دعم قرار بسيطة ترتب أحياء عسير حسب خطورة السيول قبل المطر الغزير، عشان تتوزع فرق التطوع والمضخات على الأماكن اللي تحتاجها أول.
 
 ▶️ جرّب البرنامج مباشرة: https://ramaalhefdiAI.github.io/majra/
 
@@ -13,6 +19,7 @@
 بطاقة المشروع الكاملة موجودة في `project-card.md`.
 
 المشروع أداة دعم قرار، ولا يغني عن تعليمات الجهات الرسمية وقت الحدث.
+بيانات الأحياء والأوزان اللي في النموذج تجريبية للعرض، وليست من أرصاد فعلية.
 ## سبورة البروتوتايب
 
 ![سبورة بروتوتايب مجرى](prototype.jpg)
