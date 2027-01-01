@@ -32,7 +32,7 @@ function getColor(score) {
   return 'bar-green';
 }
 
-function makeItem(place, index, rain) {
+function makeItem(place, index, rain, assigned) {
   const score = getScore(place, rain);
   const parts = getScoreParts(place, rain);
   const teams = getTeams(score);
@@ -56,8 +56,11 @@ function makeItem(place, index, rain) {
   bar.appendChild(fill);
 
   const teamsText = document.createElement('p');
+  const coverage = assigned >= teams ? 'مغطى بالفرق المتاحة ✅'
+    : assigned > 0 ? 'مغطى جزئياً: ' + assigned + ' من ' + teams + ' فرق'
+    : 'لسا ما وصلته فرق من المتاح';
   teamsText.textContent = 'فرق مقترحة: ' + teams + ' — مضخات: ' + teams +
-    ' — السكان: ' + place.people.toLocaleString('ar-SA');
+    ' — السكان: ' + place.people.toLocaleString('ar-SA') + ' — ' + coverage;
 
   const why = document.createElement('p');
   why.classList.add('score-note');
@@ -89,7 +92,13 @@ function calculate(writeBack = true) {
     : 'نحتاج ' + needed + ' فريق، والمتاح ' + available + '، يعني الفرق تكفي.';
 
   resultBox.replaceChildren(summary);
-  ranked.forEach((place, index) => resultBox.appendChild(makeItem(place, index, rain)));
+  // وزّع الفرق المتاحة على الأعلى أولوية أولاً
+  let left = available;
+  ranked.forEach((place, index) => {
+    const assigned = Math.min(left, getTeams(getScore(place, rain)));
+    left -= assigned;
+    resultBox.appendChild(makeItem(place, index, rain, assigned));
+  });
 }
 
 rainInput.addEventListener('input', () => calculate(false));
