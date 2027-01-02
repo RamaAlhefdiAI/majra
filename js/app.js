@@ -91,7 +91,14 @@ function calculate(writeBack = true) {
     ? 'نحتاج ' + needed + ' فريق، والمتاح ' + available + '، يعني عندنا عجز ' + shortage + ' فرق.'
     : 'نحتاج ' + needed + ' فريق، والمتاح ' + available + '، يعني الفرق تكفي.';
 
-  resultBox.replaceChildren(summary);
+  const top = ranked[0];
+  const topLine = document.createElement('p');
+  topLine.classList.add('tip');
+  topLine.textContent = 'أعلى أولوية الحين: ' + top.name +
+    ' (درجة ' + getScore(top, rain) + '، سكانها ' +
+    top.people.toLocaleString('ar-SA') + ').';
+
+  resultBox.replaceChildren(summary, topLine);
   // وزّع الفرق المتاحة على الأعلى أولوية أولاً
   let left = available;
   ranked.forEach((place, index) => {
